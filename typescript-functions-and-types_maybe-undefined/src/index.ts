@@ -43,9 +43,12 @@ console.log(describeStudent("Jane", 32));
 console.log(describeStudent("June"));
 
 // Step 5: Create an array `scores` with the values 80, 95, `undefined` and 60.
-// a) Hover over `scores`: Which type does TypeScript infer by itself?
+// a) Hover over `scores`: Which type does TypeScript infer by itself? // number | undefined
 // b) Print every score with `printScore`, using a loop.
+const scores = [80, 95, undefined, 60];
+scores.map((score) => printScore(score));
 
 // Question: What does `number | undefined` tell you when you read the signature of `printScore`?
+// // that printScore expects the values to be either a number or undefined
 // Why is the error message from step 1 helpful, even though it feels annoying?
 // Answer:
