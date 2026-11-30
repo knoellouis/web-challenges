@@ -25,6 +25,12 @@ console.log(isAdult(18));
 // and prints them to the console, for example "Anna Meier". The function doesn't return anything.
 // Type both parameters. Which return type do you have to write? Hover over the function name to check.
 
+const printFullName = function (firstName: string, lastName: string): void {
+  console.log(`${firstName} ${lastName}`);
+};
+
+printFullName("Keitha", "Noel-Louis");
+
 // Step 4: Write a function `double` as an arrow function and store it in a constant.
 // It takes a number and returns it multiplied by two.
 // Type the parameter and the return value. Call it and log the result.
