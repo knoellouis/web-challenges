@@ -5,6 +5,10 @@ const greet = function (name: string): string {
   return `Hello ${name}`;
 };
 console.log(greet("Keitha"));
+// const greet = function (name: number): number {
+//   return name;
+// };
+// console.log(greet("Keitha"));
 
 // Step 2: Write a function `isAdult` that takes an `age` (number) and returns a boolean:
 // `true` if the age is 18 or more. Type the parameter and the return value.
@@ -45,10 +49,36 @@ console.log(double(12));
 // c) Call `greet("Anna", "Ben")`.
 // d) Change `greet` so that it returns the number 42 instead of a string.
 
+// a) double("5"); // Argument of type 'string' is not assignable to parameter of type 'number'.
+// b) printFullName("Anna"); // Expected 2 arguments, but got 1.
+// c) greet("Anna", "Ben"); // Expected 1 arguments, but got 2.
+// d) console.log(greet(42));
+
 // Step 6: TypeScript can guess some types on its own.
-// a) Remove the return type from `isAdult`. Hover over the function name: Which return type does TypeScript infer?
-// b) Put the return type back. Now remove the type from the parameter `age`. What does TypeScript say?
+// a) Remove the return type from `isAdult`. Hover over the function name: Which return type does TypeScript infer? // Boolean
+// const isAdult = function (age: number) {
+//   if (age >= 18) {
+//     return true;
+//   } else {
+//     return false;
+//   }
+// };
+// b) Put the return type back. Now remove the type from the parameter `age`. What does TypeScript say? // Parameter 'age' implicitly has an 'any' type.
+// const isAdult = function (age): boolean {
+//   if (age >= 18) {
+//     return true;
+//   } else {
+//     return false;
+//   }
+// };
 // c) Put the parameter type back.
+// const isAdult = function (age: number): boolean {
+//   if (age >= 18) {
+//     return true;
+//   } else {
+//     return false;
+//   }
+// };
 //
 // Question: Which types does TypeScript guess for you, and which types do you always have to write yourself?
-// Answer:
+// Answer: number, boolean
