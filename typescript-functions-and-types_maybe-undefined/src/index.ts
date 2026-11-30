@@ -51,4 +51,4 @@ scores.map((score) => printScore(score));
 // Question: What does `number | undefined` tell you when you read the signature of `printScore`?
 // // that printScore expects the values to be either a number or undefined
 // Why is the error message from step 1 helpful, even though it feels annoying?
-// Answer:
+// Answer: it prevents bugs from happening since any value can be the outcome of this function in this case
