@@ -81,4 +81,4 @@ console.log(double(12));
 // };
 //
 // Question: Which types does TypeScript guess for you, and which types do you always have to write yourself?
-// Answer: number, boolean
+// Answer: variables with an initial value, Function return types,
