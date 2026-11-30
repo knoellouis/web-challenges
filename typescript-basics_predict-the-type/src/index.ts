@@ -1,12 +1,12 @@
 // Step 1: Predict the type of each variable below. Write your prediction into the comment,
 // THEN hover over the variable in your editor and compare. Mark every wrong prediction with ❌ and think about why.
 
-let city = "Berlin"; // Prediction:
-let population = 3_700_000; // Prediction:
-let isCapital = true; // Prediction:
-const hobbies = ["climbing", "reading"]; // Prediction:
-const grades = [1, 3, 2]; // Prediction:
-const student = { name: "Max", age: 22 }; // Prediction:
+let city = "Berlin"; // Prediction: string
+let population = 3_700_000; // Prediction: bigINT
+let isCapital = true; // Prediction: boolean
+const hobbies = ["climbing", "reading"]; // Prediction: string[]
+const grades = [1, 3, 2]; // Prediction: number[]
+const student = { name: "Max", age: 22 }; // Prediction: {}
 
 // Step 2: TypeScript also infers types for values that are calculated from other variables. Predict these as well.
 
