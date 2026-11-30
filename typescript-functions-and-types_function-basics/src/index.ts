@@ -35,6 +35,9 @@ printFullName("Keitha", "Noel-Louis");
 // It takes a number and returns it multiplied by two.
 // Type the parameter and the return value. Call it and log the result.
 
+const double = (number: number) => number * 2;
+console.log(double(12));
+
 // Step 5: Break it on purpose. Try each of the following one after the other.
 // Read every error message completely and undo the change afterwards.
 // a) Call `double("5")`.
