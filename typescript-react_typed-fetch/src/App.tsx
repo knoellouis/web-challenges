@@ -3,31 +3,40 @@ import "./styles.css";
 
 // Step 1: Define a type `Joke` that describes one joke from the API.
 
+type Joke = {
+  id: number;
+  joke: string;
+};
+
 export default function App() {
   // Step 2: Type the three states:
   // - `jokes`: a list of jokes
   // - `error`: a message (string) or `null` if there is no error
   // - `isLoading`: a boolean
-  const [jokes, setJokes] = useState([]);
-  const [error, setError] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [jokes, setJokes] = useState<Joke[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     async function loadJokes() {
       try {
         const response = await fetch(
-          "https://example-apis.vercel.app/api/bad-jokes"
+          "https://example-apis.vercel.app/api/bad-jokes",
         );
         if (!response.ok) {
           throw new Error(`Request failed with status ${response.status}`);
         }
         // Step 3: Give `data` the type of a list of jokes.
-        const data = await response.json();
+        const data: Joke[] = await response.json();
         setJokes(data);
       } catch (error) {
         // Step 4: In a `catch` block `error` has the type `unknown`.
         // Check with `error instanceof Error` before using `error.message`.
-        setError(error.message);
+        if (error instanceof Error) {
+          setError(error.message);
+        } else {
+          setError("An error occurred");
+        }
       } finally {
         setIsLoading(false);
       }
