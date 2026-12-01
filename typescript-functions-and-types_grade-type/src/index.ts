@@ -10,7 +10,7 @@ function printStudent(student: Student): void {
   console.log(title);
   console.log("=".repeat(30));
   const grades = student.grades.map((grade) =>
-    grade === undefined ? "*" : grade
+    grade === undefined ? "*" : grade,
   );
   console.log(`Grades: ${grades.join(",")}`);
 }
@@ -20,6 +20,8 @@ function printStudent(student: Student): void {
 //    or one of the letters "A", "B", "C", "D", "F" (American system).
 // b) Use `Grade` for the grades in `Student`.
 //    Remember: a grade can still be missing (`undefined`).
+
+type Grade = {};
 
 // Step 2: Check the output
 // a) Create a student with a mix of number grades, letter grades and missing grades.
