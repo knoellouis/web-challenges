@@ -1,4 +1,4 @@
-import React from "react";
+import { React, useState } from "react";
 import "./styles.css";
 
 const animals = [
@@ -30,5 +30,42 @@ const animals = [
 const habitats = ["Mountains", "Ocean", "Forest", "Domestic Animal"];
 
 export default function App() {
-  return <h1>Animal Filter</h1>;
+  const [selectedHabitat, setSelectedHabitat] = useState("");
+  const animalsToDisplay = selectedHabitat
+    ? animals.filter((animal) => animal.habitat === selectedHabitat)
+    : animals;
+  return (
+    <div>
+      <h1>Animal Filter</h1>
+      {habitats.map((habitat) => {
+        return (
+          <button
+            className={`button ${selectedHabitat === habitat ? "selected" : ""}`}
+            key={habitat}
+            onClick={() => setSelectedHabitat(habitat)}
+          >
+            {habitat}
+          </button>
+        );
+      })}
+      <ul>
+        {animalsToDisplay.map((animal) => {
+          return (
+            <li
+              key={animal.id}
+              style={{
+                backgroundColor:
+                  animal.habitat === selectedHabitat
+                    ? "lightblue"
+                    : "transparent",
+              }}
+            >
+              {animal.name}
+              {animal.emoji}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }

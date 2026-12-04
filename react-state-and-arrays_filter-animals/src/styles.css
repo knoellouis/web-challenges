@@ -22,6 +22,10 @@ body {
   cursor: pointer;
 }
 
+.button.selected {
+  background-color: lightblue;
+}
+
 ul {
   display: flex;
   gap: 1rem;
