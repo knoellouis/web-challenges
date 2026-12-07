@@ -4,6 +4,8 @@ import { assertValidPassword, validatePassword } from "./validatePassword";
 describe("validatePassword", () => {
   test("returns an empty array for a valid password", () => {
     // TODO: use the password "Secret123"
+    const errors = validatePassword("Secret123");
+    expect(errors).toEqual([]);
   });
 
   test("reports a password that is too short", () => {
