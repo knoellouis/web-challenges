@@ -53,9 +53,14 @@ describe("validatePassword", () => {
 describe("assertValidPassword", () => {
   test("does not throw for a valid password", () => {
     // TODO
+
+    expect(() => assertValidPassword("Agdsjdfj234")).not.toThrow();
   });
 
   test("throws an error that lists the broken rules", () => {
     // TODO
+    expect(() => assertValidPassword("ag ds")).toThrow(
+      "Password must have at least 8",
+    );
   });
 });
