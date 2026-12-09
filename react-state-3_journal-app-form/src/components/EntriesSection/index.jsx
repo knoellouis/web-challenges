@@ -4,7 +4,7 @@ import Entry from "../Entry";
 import Tabs from "../Tabs";
 import Tab from "../Tab";
 import Badge from "../Badge";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 
 export default function EntriesSection({ entries }) {
   return (
