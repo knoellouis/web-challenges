@@ -44,8 +44,8 @@ function App() {
       dateStyle: "medium",
     });
     const id = uid();
-    newEntry = { ...newEntry, id, date };
-    setEntries([newEntry, ...entries]);
+    const entryWithIdAndDate = { ...newEntry, id, date };
+    setEntries([entryWithIdAndDate, ...entries]);
   }
 
   return (
