@@ -40,7 +40,9 @@ function App() {
   const [entries, setEntries] = useState(initialEntries);
 
   function handleAddEntry(newEntry) {
-    const date = new Date().toLocaleDateString();
+    const date = new Date().toLocaleDateString("en-us", {
+      dateStyle: "medium",
+    });
     const id = uid();
     newEntry = { ...newEntry, id, date };
     setEntries([newEntry, ...entries]);
