@@ -7,8 +7,8 @@ export default function EntryForm({ onAddEntry }) {
     const formData = new FormData(event.target);
     const data = Object.fromEntries(formData);
     const newEntry = { motto: data.motto, notes: data.notes };
-    console.log("onAddEntry is:", onAddEntry);
     onAddEntry(newEntry);
+    event.target.reset();
   }
   return (
     <form className="entry-form" onSubmit={handleSubmit}>
