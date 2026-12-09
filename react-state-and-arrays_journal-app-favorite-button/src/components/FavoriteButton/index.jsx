@@ -11,7 +11,7 @@ export default function FavoriteButton() {
     <button
       className="favorite-button"
       onClick={() => {
-        console.log("favorite button clicked");
+        setIsFavorite(!isFavorite);
       }}
       aria-label="favorite"
     >
