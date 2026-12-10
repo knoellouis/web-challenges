@@ -32,7 +32,7 @@ Let's go a level up in the component hierarchy and write the logic to do the act
 
 - Create a new state called `filter`, which stores a string with `"all"` as initial value.
 - Create a function called `handleShowFavoriteEntries` which sets the `filter` state to `"favorites"`.
-- Create a function called `handleShowAllEntries` which sets the `showFavorites` state to `"all"`.
+- Create a function called `handleShowAllEntries` which sets the `filter` state to `"all"`.
 - Pass the two functions down to the `EntriesSection` component via the props `onShowAllEntries` and `onShowFavoriteEntries` you introduced earlier
 
 Now you can click on the two filter buttons and change the `filter` state! 🚀
