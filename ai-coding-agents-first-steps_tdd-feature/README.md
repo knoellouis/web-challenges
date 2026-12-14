@@ -14,9 +14,6 @@ sortBooks(books: Book[], key: "title" | "author" | "rating", direction?: "asc" |
 
 - The default direction is `"asc"`.
 - It returns a **new** array and does not change the original.
-- `"title"` and `"author"` sort alphabetically, **regardless of upper and lower case** (`"apple"` comes before `"Banana"`).
-- `"rating"` sorts by the number of stars. **Books without a rating (0) always come last**, in both directions.
-- Books that are equal keep their original order.
 
 ### 2. `ReadingProgress` in `src/components/ReadingProgress`
 
