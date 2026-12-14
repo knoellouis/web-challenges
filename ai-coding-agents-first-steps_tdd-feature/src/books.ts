@@ -31,13 +31,29 @@ export function countRead(books: Book[]): number {
 export type SortKey = "title" | "author" | "rating";
 export type SortDirection = "asc" | "desc";
 
-// Stub: not implemented yet (TDD red step).
+/**
+ * Returns a new, sorted array (the original is not changed).
+ * Title and author ignore upper and lower case. Unrated books (0) always come
+ * last when sorting by rating. Equal books keep their original order.
+ */
 export function sortBooks(
   books: Book[],
-  _key: SortKey,
-  _direction: SortDirection = "asc"
+  key: SortKey,
+  direction: SortDirection = "asc"
 ): Book[] {
-  return books;
+  const sign = direction === "asc" ? 1 : -1;
+
+  return books.toSorted((a, b) => {
+    if (key === "rating") {
+      const aUnrated = a.rating === 0;
+      const bUnrated = b.rating === 0;
+      if (aUnrated || bUnrated) {
+        return Number(aUnrated) - Number(bUnrated);
+      }
+      return sign * (a.rating - b.rating);
+    }
+    return sign * a[key].toLowerCase().localeCompare(b[key].toLowerCase());
+  });
 }
 
 /** Average of all rated books, rounded to one decimal. `null` if no book is rated. */
