@@ -11,3 +11,6 @@ export type Book = {
   rating: number;
   isRead: boolean;
 };
+
+/** The values a reader enters in the "Add a book" form. */
+export type NewBook = Pick<Book, "title" | "author" | "genre" | "rating">;
