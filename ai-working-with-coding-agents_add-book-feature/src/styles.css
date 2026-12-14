@@ -57,3 +57,30 @@ main {
 .stats {
   opacity: 0.7;
 }
+
+.add-book {
+  margin-bottom: 1.5rem;
+}
+
+.add-book h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.add-book .fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.add-book label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.add-book [role="alert"] {
+  margin: 0 0 0.5rem;
+  color: #b3261e;
+}

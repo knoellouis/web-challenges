@@ -9,4 +9,6 @@ import { afterEach } from "vitest";
 
 afterEach(() => {
   cleanup();
+  // The app saves the shelf, so tests must not see books from earlier tests.
+  localStorage.clear();
 });
