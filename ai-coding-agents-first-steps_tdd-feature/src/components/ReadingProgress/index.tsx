@@ -1,10 +1,24 @@
 import type { Book } from "../../types";
+import { countRead } from "../../books";
 
 type ReadingProgressProps = {
   books: Book[];
 };
 
-// Stub: not implemented yet (TDD red step).
-export default function ReadingProgress(_props: ReadingProgressProps) {
-  return <p className="reading-progress"></p>;
+export default function ReadingProgress({ books }: ReadingProgressProps) {
+  const total = books.length;
+
+  if (total === 0) {
+    return <p className="reading-progress">No books yet.</p>;
+  }
+
+  const read = countRead(books);
+  const percent = Math.round((read / total) * 100);
+  const noun = total === 1 ? "book" : "books";
+
+  return (
+    <p className="reading-progress">
+      {`${read} of ${total} ${noun} read (${percent} %)`}
+    </p>
+  );
 }
