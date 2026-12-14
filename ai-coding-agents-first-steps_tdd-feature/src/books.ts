@@ -28,6 +28,18 @@ export function countRead(books: Book[]): number {
   return books.filter((book) => book.isRead).length;
 }
 
+export type SortKey = "title" | "author" | "rating";
+export type SortDirection = "asc" | "desc";
+
+// Stub: not implemented yet (TDD red step).
+export function sortBooks(
+  books: Book[],
+  _key: SortKey,
+  _direction: SortDirection = "asc"
+): Book[] {
+  return books;
+}
+
 /** Average of all rated books, rounded to one decimal. `null` if no book is rated. */
 export function averageRating(books: Book[]): number | null {
   const rated = books.filter((book) => book.rating > 0);
