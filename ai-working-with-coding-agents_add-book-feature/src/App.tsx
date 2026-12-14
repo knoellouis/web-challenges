@@ -1,16 +1,51 @@
-import { useState } from "react";
-import { filterBooks, removeBook, toggleRead } from "./books";
+import { useEffect, useState } from "react";
+import {
+  addBook,
+  filterBooks,
+  parseSavedBooks,
+  removeBook,
+  toggleRead,
+  validateNewBook,
+} from "./books";
+import AddBookForm from "./components/AddBookForm";
 import BookList from "./components/BookList";
 import Stats from "./components/Stats";
 import { initialBooks } from "./data";
-import type { Book, GenreFilter } from "./types";
+import type { Book, GenreFilter, NewBook } from "./types";
+
+const STORAGE_KEY = "bookshelf:books";
+
+function loadBooks(): Book[] {
+  try {
+    return parseSavedBooks(localStorage.getItem(STORAGE_KEY)) ?? initialBooks;
+  } catch {
+    return initialBooks;
+  }
+}
 
 export default function App() {
-  const [books, setBooks] = useState<Book[]>(initialBooks);
+  const [books, setBooks] = useState<Book[]>(loadBooks);
   const [genre, setGenre] = useState<GenreFilter>("all");
   const [query, setQuery] = useState("");
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+    } catch {
+      // Storage can be full or blocked; the shelf still works for this visit.
+    }
+  }, [books]);
+
   const visibleBooks = filterBooks(books, { genre, query });
+
+  function handleAdd(draft: NewBook): string | null {
+    const error = validateNewBook(books, draft);
+    if (error) {
+      return error;
+    }
+    setBooks(addBook(books, draft, crypto.randomUUID()));
+    return null;
+  }
 
   function handleToggleRead(id: string) {
     setBooks(toggleRead(books, id));
@@ -23,6 +58,7 @@ export default function App() {
   return (
     <main>
       <h1>Bookshelf</h1>
+      <AddBookForm onAdd={handleAdd} />
       <div className="controls">
         <label>
           Search
