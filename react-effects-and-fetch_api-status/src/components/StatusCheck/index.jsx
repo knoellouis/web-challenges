@@ -21,17 +21,15 @@ export default function StatusCheck() {
      * is okay and false if it is not.
      **/
     // --v-- write your code here --v--
+    setStatusIcon("⏳");
+
     try {
       const response = await fetch(apiStatusUrl);
-      if (!response.ok) {
-        setStatusIcon("❌");
-        throw new Error(`Response status: ${response.status}`);
-      } else {
-        setStatusIcon("✅");
-      }
+      setStatusIcon(response.ok ? "✅" : "❌");
       // const result = await response.json();
     } catch (error) {
       console.error(error.message);
+      setStatusIcon("🚨");
     }
 
     // --^-- write your code here --^--
