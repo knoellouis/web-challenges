@@ -26,7 +26,6 @@ export default function StatusCheck() {
     try {
       const response = await fetch(apiStatusUrl);
       setStatusIcon(response.ok ? "✅" : "❌");
-      // const result = await response.json();
     } catch (error) {
       console.error(error.message);
       setStatusIcon("🚨");
